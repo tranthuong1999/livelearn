@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import { chromium } from 'playwright-core';
 
 export const out = process.argv[2];
@@ -53,6 +54,13 @@ export async function user(name, role, options) {
 
 export const nav = (p, name) => p.locator('aside').first().getByRole('link', { name }).click();
 
+/** Trên GitHub Actions, đưa lỗi lên phần annotation của lượt chạy để xem nhanh. */
+function annotate(message) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  const text = `${basename(process.argv[1])}: ${message.slice(0, 900)}`;
+  console.log(`::error::${text.replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`);
+}
+
 /** Chạy kịch bản, chụp ảnh khi lỗi và đặt exit code. */
 export async function suite(body) {
   let failed = false;
@@ -61,9 +69,13 @@ export async function suite(body) {
   } catch (e) {
     failed = true;
     console.log('FAIL', e.message.slice(0, 700));
+    annotate(e.message);
     for (const [n, p] of pages) await p.screenshot({ path: `${out}/fail-${n}.png` });
   }
-  if (errors.length) console.log('errors:', errors.slice(0, 12));
+  if (errors.length) {
+    console.log('errors:', errors.slice(0, 12));
+    annotate(errors.slice(0, 5).join('\n'));
+  }
   await browser.close();
   process.exit(failed || errors.length ? 1 : 0);
 }
