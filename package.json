@@ -1,0 +1,21 @@
+{
+  "name": "livelearn",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev:api": "npm run dev -w @livelearn/api",
+    "dev:web": "npm run dev -w @livelearn/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build -w @livelearn/web",
+    "test": "npm test --workspaces --if-present",
+    "db:make-admin": "npm run make-admin -w @livelearn/api --",
+    "db:seed": "npm run seed -w @livelearn/api",
+    "dev:db": "bash scripts/dev-db.sh",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  }
+}
