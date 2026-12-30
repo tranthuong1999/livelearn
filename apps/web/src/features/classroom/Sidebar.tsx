@@ -31,7 +31,7 @@ export function Sidebar({ info }: { info: ClassDetail }) {
   const sorted = [...messages].sort((a, b) => Number(b.pinned) - Number(a.pinned));
 
   return (
-    <aside className="flex w-80 shrink-0 flex-col gap-2 rounded-xl bg-white p-3 shadow">
+    <aside className="flex h-80 shrink-0 flex-col gap-2 rounded-xl bg-white p-3 shadow lg:h-auto lg:w-80">
       {info.isTeacher && (
         <div>
           <h2 className="font-semibold">{t('participants', { count: people.length })}</h2>

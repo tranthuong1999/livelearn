@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { isValidObjectId } from 'mongoose';
 import type { LoginInput, PublicUser, RegisterInput } from '@livelearn/shared';
+import { config, isProd } from '../../config.js';
 import { HttpError } from '../../middlewares/error.js';
 import { RefreshToken } from '../../models/RefreshToken.js';
 import { User, type UserDoc } from '../../models/User.js';
@@ -30,7 +31,15 @@ async function issueSession(user: UserDoc) {
   };
 }
 
+function assertTeacherAllowed(code: string | undefined) {
+  const expected = config.TEACHER_INVITE_CODE;
+  if (expected ? code !== expected : isProd) {
+    throw new HttpError(403, 'A valid teacher invite code is required', 'INVITE_REQUIRED');
+  }
+}
+
 export async function register(input: RegisterInput) {
+  if (input.role === 'teacher') assertTeacherAllowed(input.inviteCode);
   const passwordHash = await bcrypt.hash(input.password, 10);
   try {
     const user = await User.create({

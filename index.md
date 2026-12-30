@@ -125,10 +125,18 @@ Task_Clone/
 > Ghi chú: bài tập gắn với **khóa học** (khác ERD 5.1 gắn với lớp). Tag, bài tập, Kanban đều lưu MongoDB. CMS dùng Material UI, Kanban dùng React DnD. Tài khoản admin tạo bằng `npm run db:make-admin -- email`.
 
 ### Phase 4 — Hoàn thiện
-- [ ] PWA manifest + install prompt, analytics events
-- [ ] Tối ưu: dynamic import, next/image, memo, code splitting, lazy media
-- [ ] Test (unit + e2e luồng chính), a11y cơ bản
-- [ ] Deploy Vercel (web) + hướng dẫn chạy API, README + sơ đồ kiến trúc
+- [x] PWA manifest + icon + install prompt + trang offline, analytics events
+- [x] Tối ưu: dynamic import (chart, chat, dialog), memo, code splitting theo route, lazy media
+- [x] Test (unit + tích hợp + e2e trình duyệt `npm run e2e`), giao diện mobile, a11y cơ bản
+- [x] Bảo mật khi deploy: mã mời Teacher, giới hạn đăng nhập sai, security headers
+- [x] README + sơ đồ kiến trúc + hướng dẫn deploy (`docs/DEPLOY.md`)
+- [ ] Deploy thật (cần tài khoản Vercel/Render)
+
+> Ghi chú: chưa dùng next/image vì app chưa có ảnh nội dung. A11y mới ở mức cơ bản (nhãn, skip link, aria-current), chưa audit bằng công cụ.
+
+### Còn chờ key
+- [ ] OpenTok/Vonage thay cho WebRTC P2P
+- [ ] FCM push notification + nhắc lịch lớp
 
 ## 5. Thiết kế cơ sở dữ liệu (ERD)
 

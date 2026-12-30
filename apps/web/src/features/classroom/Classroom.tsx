@@ -25,15 +25,15 @@ export function Classroom({ info }: { info: ClassDetail }) {
   if (phase === 'removed') return <p role="alert" className="text-red-600">{t('removed')}</p>;
 
   return (
-    <section className="flex h-[calc(100vh-4rem)] flex-col gap-3">
+    <section className="flex flex-col gap-3 md:h-[calc(100dvh-4rem)]">
       <header className="flex items-center gap-3">
         <h1 className="text-xl font-bold">{info.title}</h1>
         <span data-testid="phase" className="rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold">{t(`phase.${phase}`)}</span>
         {quality && phase === 'live' && <span className="text-xs text-slate-600">{t('network')}: {t(`quality.${quality}`)}</span>}
       </header>
-      <div className="flex min-h-0 flex-1 gap-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-row">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-black">
+          <div className="relative aspect-video overflow-hidden rounded-xl bg-black md:aspect-auto md:min-h-0 md:flex-1">
             {phase === 'ended' ? (
               <p className="p-4 text-white">
                 {t('ended')}{' '}

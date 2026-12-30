@@ -12,6 +12,7 @@ export const registerSchema = z.object({
   displayName: z.string().trim().min(1).max(50),
   // Đăng ký công khai chỉ cho student/teacher; admin do hệ thống tạo.
   role: z.enum(['student', 'teacher']).default('student'),
+  inviteCode: z.string().max(100).optional(),
 });
 export type RegisterInput = z.infer<typeof registerSchema>;
 
@@ -39,6 +40,23 @@ export interface AccessTokenPayload {
 export * from './learning';
 export * from './realtime';
 export * from './admin';
+
+export const ANALYTICS_EVENTS = [
+  'page_view',
+  'sign_up',
+  'login',
+  'enroll',
+  'lesson_complete',
+  'test_submit',
+  'call_start',
+  'class_join',
+  'pwa_install',
+] as const;
+export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[number];
+export const analyticsSchema = z.object({
+  name: z.enum(ANALYTICS_EVENTS),
+  path: z.string().max(200),
+});
 
 export const ACCESS_COOKIE = 'll_access';
 export const REFRESH_COOKIE = 'll_refresh';

@@ -4,7 +4,22 @@ export type Signal =
   | { description: RTCSessionDescriptionInit }
   | { candidate: RTCIceCandidateInit };
 
-const ICE: RTCConfiguration = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+// TURN cần khi hai máy ở mạng chặt (NAT đối xứng); khai báo qua biến NEXT_PUBLIC_TURN_*.
+const turn = process.env.NEXT_PUBLIC_TURN_URL;
+const ICE: RTCConfiguration = {
+  iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    ...(turn
+      ? [
+          {
+            urls: turn,
+            username: process.env.NEXT_PUBLIC_TURN_USERNAME,
+            credential: process.env.NEXT_PUBLIC_TURN_CREDENTIAL,
+          },
+        ]
+      : []),
+  ],
+};
 
 /**
  * Một kết nối WebRTC, báo hiệu qua WebSocket. Chỉ một phía gọi `offer()`

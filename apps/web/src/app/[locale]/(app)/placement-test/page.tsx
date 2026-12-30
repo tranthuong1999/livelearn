@@ -5,6 +5,7 @@ import type { AttemptView, TestResult } from '@livelearn/shared';
 import { QueryState } from '@/components/ui/QueryState';
 import { TestRunner } from '@/features/test/TestRunner';
 import { Link } from '@/i18n/navigation';
+import { track } from '@/lib/analytics';
 import { http } from '@/lib/http';
 
 export default function Page() {
@@ -19,6 +20,7 @@ export default function Page() {
   });
 
   const onSubmitted = () => {
+    track('test_submit');
     start.reset();
     for (const queryKey of [['test-result'], ['auth', 'me'], ['ranking']]) {
       void qc.invalidateQueries({ queryKey });

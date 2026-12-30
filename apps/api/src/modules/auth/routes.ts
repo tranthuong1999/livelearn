@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import { REFRESH_COOKIE, loginSchema, registerSchema } from '@livelearn/shared';
 import { requireAuth } from '../../middlewares/auth.js';
 import * as svc from './service.js';
@@ -11,6 +12,17 @@ const wrap =
   (req: any, res: any, next: any) =>
     fn(req, res).catch(next);
 
+// Chống dò mật khẩu: đếm lần đăng nhập SAI theo email (sau proxy của Next, IP không đủ tin cậy).
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60_000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  keyGenerator: (req) => String(req.body?.email ?? '').toLowerCase().slice(0, 200),
+  message: { error: 'Too many attempts, try again later', code: 'RATE_LIMITED' },
+});
+
 authRouter.post(
   '/register',
   wrap(async (req, res) => {
@@ -22,6 +34,7 @@ authRouter.post(
 
 authRouter.post(
   '/login',
+  loginLimiter,
   wrap(async (req, res) => {
     const s = await svc.login(loginSchema.parse(req.body));
     setAuthCookies(res, s.access, s.refresh);

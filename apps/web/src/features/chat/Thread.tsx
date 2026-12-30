@@ -11,7 +11,7 @@ import { chatKeys, sendMessage, useOutbox, type MessagePage } from './api';
 
 const START = 1_000_000;
 
-export function Thread({ conversation }: { conversation: ConversationView }) {
+export function Thread({ conversation, onBack }: { conversation: ConversationView; onBack: () => void }) {
   const t = useTranslations();
   const qc = useQueryClient();
   const me = useAuthStore((s) => s.user?.id);
@@ -63,7 +63,8 @@ export function Thread({ conversation }: { conversation: ConversationView }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col rounded-xl bg-white shadow">
       <header className="flex items-center justify-between border-b border-slate-100 p-3">
-        <h2 className="font-semibold">{peer.displayName}</h2>
+        <button className="mr-2 md:hidden" aria-label={t('common.back')} onClick={onBack}>←</button>
+        <h2 className="flex-1 font-semibold">{peer.displayName}</h2>
         <button className="rounded border border-indigo-600 px-3 py-1 text-sm text-indigo-600" onClick={() => void startCall(peer.id)}>
           {t('call.videoCall')}
         </button>

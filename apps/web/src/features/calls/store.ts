@@ -1,6 +1,7 @@
 'use client';
 import { create } from 'zustand';
 import type { CallView } from '@livelearn/shared';
+import { track } from '@/lib/analytics';
 import { ApiError, http } from '@/lib/http';
 import { realtime } from '@/lib/realtime';
 import { createPeer, getMedia, stopStream, type Peer, type Signal } from '@/lib/rtc';
@@ -73,6 +74,7 @@ export const useCallStore = create<CallState>((set, get) => {
           body: JSON.stringify({ calleeId, connId: realtime.connId }),
         });
         set({ phase: 'outgoing', call });
+        track('call_start');
       } catch (e) {
         cleanup();
         set({ local: null, error: errorOf(e) });

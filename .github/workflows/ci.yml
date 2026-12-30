@@ -16,3 +16,14 @@ jobs:
         env:
           JWT_SECRET_WEB: ci-secret-ci-secret-ci-secret-ci-secret
           API_URL: http://localhost:4000
+  e2e:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: e2e-screenshots, path: apps/web/e2e/output }

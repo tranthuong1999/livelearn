@@ -10,6 +10,7 @@ import { Field } from '@/components/ui/Field';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ApiError } from '@/lib/http';
 import { authApi } from './api';
+import { track } from '@/lib/analytics';
 
 const registerForm = registerSchema.extend({ role: z.enum(['student', 'teacher']) });
 type LoginValues = z.infer<typeof loginSchema>;
@@ -30,12 +31,14 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     resolver: zodResolver(isLogin ? (loginSchema as never) : registerForm),
     defaultValues: { email: '', password: '', displayName: '', role: 'student' },
   });
-  const { register, handleSubmit, formState } = form;
+  const { register, handleSubmit, formState, watch } = form;
+  const role = watch('role');
 
   const mutation = useMutation({
     mutationFn: (v: RegisterValues) =>
       isLogin ? authApi.login(v as LoginValues) : authApi.register(v),
     onSuccess: () => {
+      track(isLogin ? 'login' : 'sign_up');
       // next có thể đã chứa prefix locale; dùng location để giữ nguyên.
       if (/^\/(en|ja)(\/|$)/.test(next)) window.location.assign(next);
       else router.replace(next as '/dashboard');
@@ -73,6 +76,9 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             <option value="teacher">{t('teacher')}</option>
           </select>
         </label>
+      )}
+      {!isLogin && role === 'teacher' && (
+        <Field label={t('inviteCode')} autoComplete="off" {...register('inviteCode')} />
       )}
       {errMsg && <p role="alert" className="text-sm text-red-600">{errMsg}</p>}
       <button

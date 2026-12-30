@@ -22,6 +22,7 @@ function Player({ info, url }: { info: ClassDetail; url: string }) {
       key={url}
       src={url}
       controls
+      preload="metadata"
       className="w-full rounded-xl bg-black"
       onLoadedMetadata={(e) => {
         const v = e.currentTarget;

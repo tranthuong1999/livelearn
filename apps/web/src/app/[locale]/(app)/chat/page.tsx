@@ -4,8 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { UserRef } from '@livelearn/shared';
 import { chatKeys, fetchConversations } from '@/features/chat/api';
-import { Thread } from '@/features/chat/Thread';
+import dynamic from 'next/dynamic';
 import { http } from '@/lib/http';
+
+// react-virtuoso chỉ tải khi mở một cuộc trò chuyện.
+const Thread = dynamic(() => import('@/features/chat/Thread').then((m) => m.Thread), { ssr: false });
 
 export default function Page() {
   const t = useTranslations();
@@ -30,8 +33,8 @@ export default function Page() {
   const current = list.data?.conversations.find((c) => c.id === selected);
 
   return (
-    <section className="flex h-[calc(100vh-4rem)] gap-4">
-      <div className="flex w-64 shrink-0 flex-col gap-2">
+    <section className="flex h-[calc(100dvh-6rem)] gap-4 md:h-[calc(100dvh-4rem)]">
+      <div className={`w-full shrink-0 flex-col gap-2 md:flex md:w-64 ${current ? 'hidden' : 'flex'}`}>
         <input
           className="rounded-lg border border-slate-300 px-3 py-2"
           aria-label={t('chat.search')}
@@ -69,9 +72,9 @@ export default function Page() {
         </ul>
       </div>
       {current ? (
-        <Thread key={current.id} conversation={current} />
+        <Thread key={current.id} conversation={current} onBack={() => setSelected(null)} />
       ) : (
-        <p className="m-auto text-slate-500">{t('chat.pick')}</p>
+        <p className="m-auto hidden text-slate-500 md:block">{t('chat.pick')}</p>
       )}
     </section>
   );

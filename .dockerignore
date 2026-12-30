@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+.next*
+**/.next*
+.env
+.env.*
+.data
+.git
+apps/web/e2e/output

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: livelearn-api
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: TEACHER_INVITE_CODE
+        sync: false
+      - key: TRUST_PROXY
+        value: 1

@@ -46,6 +46,20 @@ describe('auth flow', () => {
     expect(res.status).toBe(400);
   });
 
+  it('requires the invite code for teachers when configured, and limits bad logins', async () => {
+    const { config } = await import('../../config.js');
+    config.TEACHER_INVITE_CODE = 'sensei-code';
+    const teacher = { ...creds, email: 'sensei@test.com', role: 'teacher' };
+    await request(app).post('/api/auth/register').send(teacher).expect(403);
+    await request(app).post('/api/auth/register').send({ ...teacher, inviteCode: 'nope' }).expect(403);
+    await request(app).post('/api/auth/register').send({ ...teacher, inviteCode: 'sensei-code' }).expect(201);
+    config.TEACHER_INVITE_CODE = undefined;
+
+    const bad = { email: 'brute@test.com', password: 'wrongpass1' };
+    for (let i = 0; i < 10; i++) await request(app).post('/api/auth/login').send(bad).expect(401);
+    await request(app).post('/api/auth/login').send(bad).expect(429);
+  });
+
   it('logs in, rejects bad password, protects /me', async () => {
     await request(app).get('/api/auth/me').expect(401);
     await request(app).post('/api/auth/login').send({ email: creds.email, password: 'wrongpass1' }).expect(401);

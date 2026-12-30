@@ -16,7 +16,10 @@
     "calls": "Calls",
     "classLive": "A class just went live:",
     "assignments": "Assignments",
-    "boards": "Boards"
+    "boards": "Boards",
+    "install": "Install app",
+    "menu": "Menu",
+    "skip": "Skip to content"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -34,7 +37,10 @@
     "invalid": "Please check the highlighted fields",
     "BAD_CREDENTIALS": "Invalid email or password",
     "EMAIL_TAKEN": "This email is already registered",
-    "generic": "Something went wrong, please try again"
+    "generic": "Something went wrong, please try again",
+    "inviteCode": "Teacher invite code (if required)",
+    "INVITE_REQUIRED": "A valid teacher invite code is required",
+    "RATE_LIMITED": "Too many attempts. Try again in 15 minutes."
   },
   "dashboard": {
     "welcome": "Welcome, {name}",

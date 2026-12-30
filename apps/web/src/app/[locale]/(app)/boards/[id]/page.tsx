@@ -7,10 +7,12 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import type { BoardView, CardView } from '@livelearn/shared';
 import { QueryState } from '@/components/ui/QueryState';
 import { useBoard, useBoardAction } from '@/features/boards/api';
-import { CardDialog } from '@/features/boards/CardDialog';
+import dynamic from 'next/dynamic';
 import { Column } from '@/features/boards/Column';
 import { Members } from '@/features/boards/Members';
 import type { Move } from '@/features/boards/reorder';
+
+const CardDialog = dynamic(() => import('@/features/boards/CardDialog').then((m) => m.CardDialog), { ssr: false });
 
 function Board({ board }: { board: BoardView }) {
   const t = useTranslations('board');
@@ -49,7 +51,7 @@ function Board({ board }: { board: BoardView }) {
   const open = board.cards.find((c) => c.id === openId);
 
   return (
-    <section className="flex h-[calc(100vh-4rem)] flex-col gap-3">
+    <section className="flex h-[calc(100dvh-6rem)] flex-col gap-3 md:h-[calc(100dvh-4rem)]">
       <h1 className="text-2xl font-bold">{board.title}</h1>
       <Members board={board} run={mutate} />
       {isError && <p role="alert" className="text-red-600">{t('failed')}</p>}

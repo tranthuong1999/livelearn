@@ -1,6 +1,7 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ClassView, CourseDetail, CourseSummary, RankingEntry } from '@livelearn/shared';
+import { track } from '@/lib/analytics';
 import { http } from '@/lib/http';
 
 export const courseKeys = {
@@ -32,11 +33,13 @@ export function useCourseAction(courseId: string) {
           : `/courses/${courseId}/lessons/${action.lessonId}/complete`,
         { method: 'POST' },
       ),
-    onSuccess: () =>
-      Promise.all(
+    onSuccess: (_, action) => {
+      track('enroll' in action ? 'enroll' : 'lesson_complete');
+      return Promise.all(
         [courseKeys.all, ['auth', 'me'], ['ranking'], ['test-result']].map((queryKey) =>
           qc.invalidateQueries({ queryKey }),
         ),
-      ),
+      );
+    },
   });
 }

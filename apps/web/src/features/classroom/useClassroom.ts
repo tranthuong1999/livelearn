@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { ClassDetail, ClassMessageView } from '@livelearn/shared';
+import { track } from '@/lib/analytics';
 import { http } from '@/lib/http';
 import { realtime } from '@/lib/realtime';
 import { createPeer, getMedia, stopStream, type Peer, type Signal } from '@/lib/rtc';
@@ -92,6 +93,7 @@ export function useClassroom(info: ClassDetail) {
   useEffect(() => {
     const store = useClassStore.getState();
     store.reset();
+    if (!isTeacher) track('class_join');
     store.set({ status: info.status, muted: info.muted });
     void http<{ messages: ClassMessageView[] }>(`/classes/${classId}/messages`).then(({ messages }) =>
       messages.forEach(useClassStore.getState().upsert),

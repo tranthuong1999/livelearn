@@ -16,7 +16,10 @@
     "calls": "通話",
     "classLive": "ライブ授業が始まりました：",
     "assignments": "課題",
-    "boards": "ボード"
+    "boards": "ボード",
+    "install": "アプリをインストール",
+    "menu": "メニュー",
+    "skip": "本文へスキップ"
   },
   "auth": {
     "loginTitle": "ログイン",
@@ -34,7 +37,10 @@
     "invalid": "入力内容を確認してください",
     "BAD_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません",
     "EMAIL_TAKEN": "このメールアドレスは既に登録されています",
-    "generic": "エラーが発生しました。もう一度お試しください"
+    "generic": "エラーが発生しました。もう一度お試しください",
+    "inviteCode": "講師用招待コード（必要な場合）",
+    "INVITE_REQUIRED": "有効な講師招待コードが必要です",
+    "RATE_LIMITED": "試行回数が多すぎます。15分後にお試しください。"
   },
   "dashboard": {
     "welcome": "ようこそ、{name}さん",
