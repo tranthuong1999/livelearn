@@ -39,6 +39,7 @@
     "mongodb-memory-server": "^12.1.0",
     "playwright-core": "^1.66.1",
     "sass": "^1.80.0",
-    "tailwindcss": "~4.1.0"
+    "tailwindcss": "~4.1.0",
+    "typescript": "^5.9.3"
   }
 }
